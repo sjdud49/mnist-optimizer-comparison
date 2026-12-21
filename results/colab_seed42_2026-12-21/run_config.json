@@ -1,0 +1,41 @@
+{
+  "source_commit": "28e31a1df86c7e4482294d69e3473c08fb4e25ca",
+  "source_repo": "https://github.com/sjdud49/mnist-optimizer-comparison.git",
+  "seed": 42,
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "scikit_learn": "1.6.1",
+  "matplotlib": "3.10.0",
+  "device": "CPU",
+  "blas_threads": 1,
+  "completed_utc": "2026-12-21T06:14:46.632213+00:00",
+  "split": {
+    "train": 50000,
+    "validation": 10000,
+    "test": 10000
+  },
+  "selected_configs": {
+    "BGD": {
+      "learning_rate": 0.5,
+      "batch_size": 50000,
+      "epochs": 20
+    },
+    "SGD": {
+      "learning_rate": 0.01,
+      "batch_size": 1,
+      "epochs": 20
+    },
+    "MBGD": {
+      "learning_rate": 0.1,
+      "batch_size": 32,
+      "epochs": 20
+    }
+  },
+  "final_test": {
+    "optimizer": "MBGD",
+    "train_samples": 60000,
+    "test_samples": 10000,
+    "accuracy": 0.9214,
+    "wall_seconds": 7.986746805000166
+  }
+}
