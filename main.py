@@ -18,8 +18,8 @@ def plot_history(histories, title, filename):
     # 손실(Loss) 그래프
     plt.subplot(1, 2, 1)
     for name, hist in histories.items():
-        plt.plot(hist['train_loss'], label=f'{name} (Train)')
-        plt.plot(hist['val_loss'], linestyle='--', label=f'{name} (Val)')
+        plt.plot(range(1, len(hist['train_loss']) + 1), hist['train_loss'], label=f'{name} (Train)')
+        plt.plot(range(1, len(hist['val_loss']) + 1), hist['val_loss'], linestyle='--', label=f'{name} (Val)')
     plt.title(f'{title} - Loss')
     plt.xlabel('Epochs')
     plt.ylabel('Loss')
@@ -29,8 +29,8 @@ def plot_history(histories, title, filename):
     # 정확도(Accuracy) 그래프
     plt.subplot(1, 2, 2)
     for name, hist in histories.items():
-        plt.plot(hist['train_acc'], label=f'{name} (Train)')
-        plt.plot(hist['val_acc'], linestyle='--', label=f'{name} (Val)')
+        plt.plot(range(1, len(hist['train_acc']) + 1), hist['train_acc'], label=f'{name} (Train)')
+        plt.plot(range(1, len(hist['val_acc']) + 1), hist['val_acc'], linestyle='--', label=f'{name} (Val)')
     plt.title(f'{title} - Accuracy')
     plt.xlabel('Epochs')
     plt.ylabel('Accuracy')
@@ -120,10 +120,10 @@ def part3_tuning(X_train, y_train, X_val, y_val):
 def part4_final_test(X_train, y_train, X_val, y_val, X_test, y_test, best_configs):
     print("\n=== Part 4: 최종 테스트 평가 ===")
     
-    # 가장 성능이 좋았던 모델(보통 MBGD)을 선택하여 전체 데이터로 재학습
+    # 실습에서 정한 MBGD의 검증셋 최적 설정으로 전체 개발 데이터를 재학습
     
     best_conf = best_configs['MBGD']
-    print(f"최고 성능 모델 (MBGD) 재학습: lr={best_conf['learning_rate']}, bs={best_conf['batch_size']} (Train + Val)")
+    print(f"선택한 모델 (MBGD) 재학습: lr={best_conf['learning_rate']}, bs={best_conf['batch_size']} (Train + Val)")
     
     X_full = np.concatenate([X_train, X_val])
     y_full = np.concatenate([y_train, y_val])
