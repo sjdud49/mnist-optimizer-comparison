@@ -27,6 +27,7 @@ SGD와 mini-batch에서 학습 정확도와 검증 정확도 간 격차가 확�
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python -m unittest -v test_softmax  # 데이터 다운로드 없이 검증
 python main.py
 ```
 OpenML에서 MNIST를 내려받으므로 첫 실행에는 인터넷 연결이 필요하다.
@@ -36,8 +37,16 @@ OpenML에서 MNIST를 내려받으므로 첫 실행에는 인터넷 연결이 �
 | data_loader.py | 데이터 다운로드/분할/정규화 |
 | logistic_regression.py | 모델과 손실·gradient |
 | train_eval.py | 배치 학습·평가 |
-| main.py | 비교, 튜닝, 최종 평가와 시각화 |
+| main.py | 비교, 튜닝, mini-batch 최종 평가와 시각화 |
+| test_softmax.py | 안정적 softmax, 수치미분 gradient 검증, 세 배치 방식의 합성 데이터 학습 테스트 |
 
 ## 재현성 및 한계
 
 원본 실습 코드를 바탕으로 정리한 저장소이며, 공개용 코드에서는 최종 테스트를 학습 중 반복 평가하지 않고 마지막 1회만 수행하도록 수정했다. 결과 이미지는 기존 실습 결과로, 변경된 코드를 재실행한 결과는 아니다. 모델은 선형 분류기이며 딥러닝 모델을 직접 학습한 실험은 아니다. 단일 분할과 고정 시드 결과로 모든 설정에 일반화할 수 없다.
+
+## 실험에서 배운 점
+
+- Softmax와 cross entropy를 결합하면 logits의 gradient는 `(probabilities - one_hot) / N`이 된다. 이를 구현한 뒤 수치미분과 비교하여 가중치와 편향 gradient의 일치를 확인했다.
+- 같은 20 epochs라도 업데이트 수는 BGD 20회, SGD 1,000,000회, mini-batch(64) 15,640회다. 수렴 속도 비교에는 epoch뿐 아니라 업데이트 수와 학습시간도 함께 봐야 한다.
+- 최종 테스트는 mini-batch를 사전에 선택하고 검증셋에서 정한 설정으로 train+validation을 재학습한 뒤 한 번 평가한다. 세 방식 중 최고라고 단정하지 않는다.
+- 합성 데이터 단위 테스트 3개를 통과했다. MNIST 전체 재실행 결과는 아직 없으며 기존 그래프와 구분한다.
