@@ -22,7 +22,13 @@
 
 SGD와 mini-batch에서 학습 정확도와 검증 정확도 간 격차가 확대됐다. 예를 들어 SGD 학습 정확도는 거의 100%에 도달했으나 검증 정확도는 약 87% 수준이었다. 작은 데이터셋에서 학습 정확도만으로 일반화 성능을 판단할 수 없음을 확인했다.
 
-## 실행
+## Colab에서 전체 실험 재현
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sjdud49/mnist-optimizer-comparison/blob/main/mnist_colab.ipynb)
+
+[노트북](mnist_colab.ipynb)을 열고 **런타임 → 모두 실행**을 선택한다. CPU 런타임으로 실행하며 MNIST는 OpenML에서 자동 다운로드한다. 원본 공개 코드 커밋 `28e31a1`을 고정하여 전체 데이터 비교, 검증 기반 튜닝, 소규모 데이터 실험 및 최종 테스트를 수행한다. 마지막 셀에서 `mnist_results.zip`을 내려받을 수 있다 (epoch별 CSV, 실험별 요약 CSV, 최종 테스트 정확도 및 환경 JSON, 그래프 2개). 합성 데이터로 저장 흐름을 점검했으며 실제 MNIST 전체 재실행 결과는 아직 미측정이다.
+
+## 로컬 실행
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -38,6 +44,7 @@ OpenML에서 MNIST를 내려받으므로 첫 실행에는 인터넷 연결이 �
 | logistic_regression.py | 모델과 손실·gradient |
 | train_eval.py | 배치 학습·평가 |
 | main.py | 비교, 튜닝, mini-batch 최종 평가와 시각화 |
+| mnist_colab.ipynb | Colab 재실행 및 결과 ZIP 다운로드 |
 | test_softmax.py | 안정적 softmax, 수치미분 gradient 검증, 세 배치 방식의 합성 데이터 학습 테스트 |
 
 ## 재현성 및 한계
